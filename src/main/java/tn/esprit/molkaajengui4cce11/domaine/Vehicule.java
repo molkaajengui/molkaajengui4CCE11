@@ -51,7 +51,7 @@ public class Vehicule {
     @JsonIgnore
     private List<Reservation> reservations = new ArrayList<>();
 
-    @ManyToMany
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @ToString.Exclude
     @Builder.Default
     @JsonIgnoreProperties({"vehicules", "hibernateLazyInitializer", "handler"})
@@ -84,6 +84,21 @@ public class Vehicule {
         if (reservations != null) {
             reservations.remove(reservation);
             reservation.setVehicule(null);
+        }
+    }
+
+    public void addEquipement(Equipement equipement) {
+        if (equipements == null) {
+            equipements = new ArrayList<>();
+        }
+        if (!equipements.contains(equipement)) {
+            equipements.add(equipement);
+        }
+    }
+
+    public void removeEquipement(Equipement equipement) {
+        if (equipements != null) {
+            equipements.remove(equipement);
         }
     }
 }
